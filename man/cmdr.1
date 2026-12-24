@@ -1,0 +1,30 @@
+.TH CMDR 1
+.SH NAME
+cmdr - two-panel ANSI file manager
+.SH SYNOPSIS
+.B cmdr
+[left-directory [right-directory]]
+.SH DESCRIPTION
+Browse directories and manage files in an 80x25 ANSI terminal,
+including a serial terminal or Telnet session.
+Tab changes panels. Arrows select and Enter opens a directory.
+Panels grow with available memory; INCOMPLETE LIST warns of omitted entries.
+.SH COMMANDS
+.nf
+F1 or ?  Help
+F2 or P  Change path
+F3 or V  View
+F4 or E  Edit with vi
+F5 or C  Copy
+F6 or M  Move
+F7 or N  Make directory
+F8 or D  Delete
+F9 or !  Shell
+F10 or Q Quit
+R        Refresh
+.fi
+.SH LIMITATIONS
+Copy and move refuse overwrites. Delete only files or empty directories.
+No recursive operations.
+.SH PROJECT
+https://github.com/l00nix/ELKS-cmdr

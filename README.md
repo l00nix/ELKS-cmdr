@@ -67,7 +67,7 @@ TERM=ansi cmdr /etc /lib
 ```
 
 Use plain `http://` for this vintage-client repository. No `-n` option is needed.
-The package installs `/bin/cmdr`, `/lib/cmdr/copying` and `/lib/cmdr/usage.txt`.
+The package installs `/bin/cmdr`, `/lib/cmdr/copying` and `/lib/man1/cmdr.1`.
 Version 0.3.0 fixes full-screen Telnet startup as well as the fixed 128-entry
 listing limit. Both local console and ANSI Telnet are supported; the UI needs
 at least 80 columns and 25 rows. To upgrade just cmdr, run `ept install cmdr`
@@ -119,7 +119,7 @@ make install DESTDIR=/path/to/staging-root
 
 The build targets the 8086 and audits the retained ELF, disassembly and near-memory
 layout. Output is `build/cmdr`. Install paths are `/bin/cmdr` and
-`/lib/cmdr/{copying,usage.txt}`; every installed component fits 8.3 naming.
+`/lib/cmdr/copying` and `/lib/man1/cmdr.1`; every installed component fits 8.3 naming.
 The staging root must exist on the host; do not point it at an unintended filesystem.
 
 [External build and EPT integration](integration/README.md) includes the package
@@ -147,3 +147,9 @@ Project code is [GPL-2.0-or-later](COPYING). Existing attribution is retained.
 
 Inspired by Norton Commander and classic two-panel file managers; no Norton source
 or binaries are included.
+
+## Installed manual
+
+Use `man cmdr` on ELKS. On smaller images, `more /lib/man1/cmdr.1` reads the uncompressed source.
+
+EPT package 0.3.1 is a documentation-only revision with the existing executable version and man pages.
