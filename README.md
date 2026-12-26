@@ -1,11 +1,27 @@
 # cmdr
 
-[Download 0.3.0](https://github.com/l00nix/ELKS-cmdr/releases/tag/v0.3.0) · [Integration status](integration/README.md) · [Discussions](https://github.com/l00nix/ELKS-cmdr/discussions)
+[Download 0.4.0](https://github.com/l00nix/ELKS-cmdr/releases/tag/v0.4.0) · [Integration status](integration/README.md) · [Discussions](https://github.com/l00nix/ELKS-cmdr/discussions)
 
-A small two-panel, 80x25 ANSI file manager for [ELKS](https://github.com/ghaerr/elks).
+A small two-panel ANSI file manager for [ELKS](https://github.com/ghaerr/elks).
 The executable is **`cmdr`** (formerly `elxcmd` / ELX Commander).
 It uses terminal interfaces rather than HP firmware, so it can run on other ELKS
 machines with a suitable console or serial terminal.
+
+## Changes in 0.4.0
+
+Press a digit or the highlighted letter in the command bar. For example,
+`1` or `H` opens Help, `7` or `N` creates a directory and `9` or `S` opens a shell.
+Letters work in either case. The original function keys, `?` and `!` still work.
+In a filename or path prompt, digits and letters enter text.
+
+Arrow keys repaint the changed rows. Scrolling repaints one panel, and refresh
+keeps your place. The panels and viewer adapt to ANSI terminals from 80×25 to
+250×100. Press `R` to refresh listings and terminal size. The default is 80×25
+if the terminal does not report a size.
+
+The [ELKS TUI import](vendor/elks-tui/README.md) handles terminal setup and
+keyboard decoding, including the function keys on the ELKS console. See the
+[hardware tests and timing results](docs/TESTING.md).
 
 ## Changes in 0.3.0
 
@@ -20,7 +36,6 @@ Verified over Telnet on a physical PPC 512: both panels list all 206 `/bin`
 entries, file operations and external-shell return work, and quit/Ctrl-C restore
 the terminal. Host/emulator tests also cover 600-file directories; larger PPC
 fixtures remain slow. See [validation details](docs/TESTING.md).
-Upgrade an existing installation with `ept install cmdr` using the repository below.
 
 ## Screenshots
 
@@ -34,7 +49,7 @@ doubled vertically for readability; they are not emulator or terminal mockups.
 ![Cmdr 0.2.0 on the PPC: executables and libraries](docs/images/ppc-panels.png)
 
 The second capture demonstrates the explicit incomplete-list warning for
-`/bin`, which exceeds the current 128-entry panel limit.
+`/bin`, which exceeds the 0.2.0 128-entry panel limit.
 [Raw captures and provenance](docs/images/README.md).
 
 ### Earlier HP 200LX capture
@@ -49,7 +64,7 @@ the standalone rename. [Original BMP](docs/images/cmdr.bmp) ·
 
 ## Install with EPT
 
-cmdr 0.3.0 is available in the **stable catalogue** of the
+cmdr 0.4.0 is available in the **stable catalogue** of the
 [8088retro EPT repository](http://ept.8088retro.com/).
 With ELKS networking running and EPT installed, set the `REPO` line in
 `/etc/ept.cfg` to the following (keep a copy of your previous configuration):
@@ -68,18 +83,12 @@ TERM=ansi cmdr /etc /lib
 
 Use plain `http://` for this vintage-client repository. No `-n` option is needed.
 The package installs `/bin/cmdr`, `/lib/cmdr/copying` and `/lib/man1/cmdr.1`.
-Version 0.3.0 fixes full-screen Telnet startup as well as the fixed 128-entry
-listing limit. Both local console and ANSI Telnet are supported; the UI needs
-at least 80 columns and 25 rows. To upgrade just cmdr, run `ept install cmdr`
-again. `ept upgrade` considers all installed packages.
-The 0.2.0-to-0.3.0 EPT upgrade and installed Telnet UI were verified on the
-physical PPC 512, including 206 entries in each panel. See
-[validation details](docs/TESTING.md) for hardware results and limits.
+Run `man cmdr` for the keyboard guide. If cmdr is already installed,
+`ept update` may offer to upgrade installed packages.
 
 If EPT is not installed yet, follow the repository's
 [EPT bootstrap instructions](http://ept.8088retro.com/).
-The [upstream EPT recipe PR](https://github.com/sammothxc/ept/pull/12) is separate
-from this published 8088retro package and is still awaiting maintainer acceptance.
+The [upstream EPT recipe](https://github.com/sammothxc/ept/blob/main/recipes/cmdr.pkg) tracks release tags.
 
 ## Use
 
@@ -91,21 +100,21 @@ TERM=ansi cmdr /root /tmp
 | --- | --- |
 | Tab | Switch panel |
 | Arrows, Home/End, PgUp/PgDn | Select and scroll |
-| Enter | Open a directory |
-| F1 / ? | Help |
-| F2 / P | Change panel path |
-| F3 / V | View a file; Q returns to panels |
-| F4 / E | Edit using vi |
-| F5 / C | Copy selected file to other panel |
-| F6 / M | Move selected file to other panel |
-| F7 / N | Create a directory |
-| F8 / D | Delete a file or empty directory |
-| F9 / ! | Shell in active directory |
+| Enter | Open a directory or view a file |
+| 1 / F1 / H / ? | Help |
+| 2 / F2 / P | Change panel path |
+| 3 / F3 / V | View a file; Q returns to panels |
+| 4 / F4 / E | Edit using vi |
+| 5 / F5 / C | Copy selected file to other panel |
+| 6 / F6 / M | Move selected file to other panel |
+| 7 / F7 / N | Create a directory |
+| 8 / F8 / D | Delete a file or empty directory |
+| 9 / F9 / S / ! | Shell in active directory |
 | R | Refresh listings |
-| F10 / Q | Quit |
+| 0 / F10 / Q | Quit |
 
 Copy, move and delete require confirmation. Copy/move refuse existing destinations.
-Directory trees are not copied or moved recursively. Listings grow with available memory and report incomplete results. The UI is fixed at 80x25. No mouse or Nano-X is required.
+Directory trees are not copied or moved recursively. Listings grow with available memory and report incomplete results. The UI uses detected terminal dimensions (minimum 80x25). No mouse or Nano-X is required.
 
 ## Build and install
 
@@ -118,13 +127,12 @@ make install DESTDIR=/path/to/staging-root
 ```
 
 The build targets the 8086 and audits the retained ELF, disassembly and near-memory
-layout. Output is `build/cmdr`. Install paths are `/bin/cmdr` and
-`/lib/cmdr/copying` and `/lib/man1/cmdr.1`; every installed component fits 8.3 naming.
+layout. Output is `build/cmdr`. Install paths are `/bin/cmdr`,
+`/lib/cmdr/copying` and `/lib/man1/cmdr.1`. All names fit FAT 8.3.
 The staging root must exist on the host; do not point it at an unintended filesystem.
 
 [External build and EPT integration](integration/README.md) includes the package
-recipe. The 8088retro package is published; registration and deployment on the
-original EPT server remain separate maintainer steps.
+recipe. The 8088retro package is published; deployment on the original EPT server remains a separate maintainer step.
 
 ## Tests and status
 
@@ -143,7 +151,8 @@ Developed by [@l00nix](https://github.com/l00nix) with AI assistance, originally
 [HP 200LX ELX suite](https://github.com/l00nix/HP-200LX-elx-suite).
 The standalone source starts from suite commit `a2cc3f3`; historical suite releases
 retain their original names. ELKS provides the operating system, libc and toolchain.
-Project code is [GPL-2.0-or-later](COPYING). Existing attribution is retained.
+Project code is [GPL-2.0-or-later](COPYING). Imported ELKS TUI attribution and
+[third-party notices](THIRD-PARTY.txt) are retained.
 
 Inspired by Norton Commander and classic two-panel file managers; no Norton source
 or binaries are included.
@@ -151,5 +160,3 @@ or binaries are included.
 ## Installed manual
 
 Use `man cmdr` on ELKS. On smaller images, `more /lib/man1/cmdr.1` reads the uncompressed source.
-
-EPT package 0.3.1 is a documentation-only revision with the existing executable version and man pages.
