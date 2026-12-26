@@ -24,6 +24,20 @@ static int selectedpath(char *out) {
     if(joinpath(out,panels[current].path,e->name)<0){error_message("Path");return 0;}
     return 1;
 }
+/* Reverse video also works on monochrome consoles without underline. */
+static void command_bar(void) {
+    const char *s="1 Help 2 Path 3 View 4 Edit 5 Copy 6 Move 7 New dir 8 Delete 9 Shell 0 Quit";
+    int col=0;
+    at(screen_rows-2,0);
+    for(;*s;s++,col++) {
+        if(*s>='A' && *s<='Z') {
+            fputs("\033[0;7m",stdout);
+            putchar(*s);
+            fputs("\033[0m",stdout);
+        } else putchar(*s);
+    }
+    while(col++<screen_cols-1)putchar(' ');
+}
 static void draw(void) {
     int p,r,i;char b[MAX_COLS+1];struct entry *e;
     int half=screen_cols/2;
@@ -73,9 +87,9 @@ static void draw(void) {
     if(full_redraw) {
     for(r=1;r<=screen_rows-4;r++)field(r,half-1,1,"|",0);
     field(screen_rows-3,0,screen_cols-1,message,0);
-    field(screen_rows-2,0,screen_cols-1,"1 Help  2 Path  3 View  4 Edit  5 Copy  6 Move  7 Mkdir  8 Delete  9 Shell",1);
+        command_bar();
     }
-    field(screen_rows-1,0,screen_cols-1,"0 Quit | Tab panel | Enter open | R refresh | F1-F9 same as 1-9; F10/Q Quit",0);
+    field(screen_rows-1,0,screen_cols-1,"Digits or highlighted letters | Tab panel | R refresh | F1-F9, F10/Q Quit",0);
     fflush(stdout);old_current=current;full_redraw=0;
 }
 static int confirm(const char *action,const char *src,const char *dst) {
@@ -221,7 +235,7 @@ static void help_screen(void) {
         "4 Edit with vi               9 Shell in active directory",
         "5 Copy to other panel        0 Quit",
         "F1-F9 do the same as 1-9; F10 quits. R refreshes listings and terminal size.",
-        "Letter shortcuts: ? P V E C M N D ! Q. Dotfiles are included.",
+        "Use digits or highlighted letters. ? also opens help and ! opens a shell.",
         "Copy/move prompt for a filename; source and destination are then confirmed.",
         "Existing targets are refused. For a rename, point both panels at one folder.",
         "Move copies then removes the source. On failure, check both panels.",
@@ -246,7 +260,7 @@ int main(int argc,char **argv) {
         if(canonical(panels[i].path,path)<0){perror(path);return 1;}
     }
     if(terminal_open()<0){perror("Cmdr: needs an 80x25 text terminal");return 1;}
-    atexit(terminal_close);reload();strcpy(message,"Ready. Copy/move target is the other panel; 1 shows help.");
+    atexit(terminal_close);reload();strcpy(message,"Ready. Copy/move target is the other panel; 1 or H shows help.");
     while(!stopping) {
         draw();k=key();p=&panels[current];
         if(k>='1' && k<='9')k=K_F1+k-'1';
@@ -264,7 +278,7 @@ int main(int argc,char **argv) {
         case K_LEFT:case 8:case 127:parent();break;
         case K_RIGHT:enter();break;
         case '\r':case '\n':e=selection();if(e && S_ISDIR(e->mode))enter();else view();break;
-        case K_F1:case '?':help_screen();break;
+        case K_F1:case 'h':case 'H':case '?':help_screen();break;
         case K_F1+1:case 'p':case 'P':change_path();break;
         case K_F1+2:case 'v':case 'V':view();break;
         case K_F1+3:case 'e':case 'E':external(1);break;
@@ -272,7 +286,7 @@ int main(int argc,char **argv) {
         case K_F1+5:case 'm':case 'M':transfer(1);break;
         case K_F1+6:case 'n':case 'N':make_directory();break;
         case K_F1+7:case 'd':case 'D':delete_selected();break;
-        case K_F1+8:case '!':external(0);break;
+        case K_F1+8:case 's':case 'S':case '!':external(0);break;
         case K_RESIZE:case 'r':case 'R':
             if(terminal_size()<0){stopping=1;break;}
             fputs("\033[H\033[2J",stdout);reload();break;

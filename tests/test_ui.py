@@ -102,7 +102,9 @@ with tempfile.TemporaryDirectory(prefix='cmdr-ui-') as d:
  ui=UI(left,right,rows=40,cols=120,probe_reply=b'\x1b[40;120R')
  ui.wait('Ready.');ui.wait('F10/Q Quit')
  assert b'\x1b[40;1H' in ui.data and b'\x1b[2;61H' in ui.data
- ui.send('1');ui.wait('keyboard guide');ui.send(' ');ui.wait('F10/Q Quit')
+ for shortcut in '1Hh?':
+  ui.send(shortcut);ui.wait('keyboard guide');ui.send(' ');ui.wait('F10/Q Quit')
+ ui.send('N');ui.wait('Create folder');ui.send('\x1b');ui.wait('F10/Q Quit')
  for seq in ['\x1bOP','\x1b[11~','\x1b[[A','\x1b[1P']:
   for ch in seq:ui.send(ch);time.sleep(.025)
   ui.wait('keyboard guide');ui.send(' ');ui.wait('F10/Q Quit')
@@ -110,9 +112,10 @@ with tempfile.TemporaryDirectory(prefix='cmdr-ui-') as d:
  ui.send('7');ui.wait('Create folder');ui.send('123\r');ui.wait('Folder created.')
  assert (left/'123').is_dir() # digits stay literal inside prompts
  if len(command)==1: # host shell; emulator has no ELKS /bin/sh fixture
-  ui.send('9');ui.wait('# ' if os.geteuid()==0 else '$ ')
-  ui.send('echo CMDR_SHELL_OK\r');ui.wait('CMDR_SHELL_OK')
-  ui.send('exit\r');ui.wait('F10/Q Quit')
+  for shortcut in '9Ss!':
+   ui.send(shortcut);ui.wait('# ' if os.geteuid()==0 else '$ ')
+   ui.send('echo CMDR_SHELL_OK\r');ui.wait('CMDR_SHELL_OK')
+   ui.send('exit\r');ui.wait('F10/Q Quit')
  # Bracketed paste must not execute a batch of commands.
  ui.send('\x1b[200~078\x1b[201~1');ui.wait('keyboard guide')
  ui.send(' ');ui.wait('F10/Q Quit')
@@ -131,6 +134,9 @@ with tempfile.TemporaryDirectory(prefix='cmdr-ui-') as d:
   ui.send('0');ui.finish()
  # Incremental painting must match an explicit full refresh, including highlights.
  ui=UI(left,right,probe_reply=b'\x1b[25;80R');ui.wait('F10/Q Quit');ui.wait('\x1b[0m')
+ bar=cells(ui.data)[23]
+ assert ''.join(ch for ch,rev in bar if rev)=='HPVECMNDSQ'
+ assert ''.join(ch for ch,rev in bar).rstrip()=='1 Help 2 Path 3 View 4 Edit 5 Copy 6 Move 7 New dir 8 Delete 9 Shell 0 Quit'
  for keypress in ['\x1b[B','\x1b[B','\t','\x1b[B','\t','\x1b[F','\x1b[A','\x1b[H','\x1b[6~','\x1b[5~']:
   start=len(ui.data);ui.send(keypress);ui.wait('F10/Q Quit');ui.wait('\x1b[0m')
   delta=len(ui.data)-start

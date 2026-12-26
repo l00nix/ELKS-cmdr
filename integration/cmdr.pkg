@@ -1,8 +1,8 @@
 # EPT recipe; add to the repository builder's recipes directory.
 DESC="Two-panel ANSI file manager"
+REPLACES="elks"
 GIT=https://github.com/l00nix/ELKS-cmdr.git
 BUILD='ELKS="$ELKS" sh build.sh'
 FILES="build/cmdr:/bin/cmdr
 COPYING:/lib/cmdr/copying
-USAGE.TXT:/lib/cmdr/usage.txt
-THIRD-PARTY.txt:/lib/cmdr/tuilic.txt"
+man/cmdr.1:/lib/man1/cmdr.1"

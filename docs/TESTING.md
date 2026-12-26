@@ -1,3 +1,36 @@
+# Release 0.4.0
+
+The 26 December 2026 build is 21,872 bytes. The 8086 instruction audit passed.
+Static data, 48 KiB of heap and 4 KiB of stack use 61,424 of 65,520 near bytes
+before arguments and environment. The executable SHA-256 is
+`8fb550bcaccce55d8f350571f743885ff700a569c8cb29065cc63e4f387f72dc`.
+
+The host suite, ASan/UBSan and native file and UI tests under elksemu passed.
+The 80×25 screen test checks the ten highlighted letters and compares incremental
+navigation with a full refresh. Tests also cover literal digits in prompts,
+split escape sequences, cancellation and terminal restoration.
+
+In an ELKS 0.9.2 QEMU snapshot, EPT upgraded the 8088retro 0.3.1 package
+(executable 0.3.0) to the staged 0.4.0 package. The binary checksum and
+`man cmdr` output matched expectations. A separate clean install passed.
+QEMU monitor key injection and VGA text memory reads confirmed that F1–F10
+reached their commands, 1 and H opened Help, S opened the shell and all ten
+shortcut initials had reverse video. F4 was checked using its directory
+rejection and destructive prompts were cancelled. The host keyboard mapping
+in a graphical QEMU window still needs independent confirmation.
+
+The staged 0.4.0 binary ran on a physical PPC 512 over Telnet. Both panels
+listed more than 200 entries in /bin. The output highlighted H P V E C M N D S Q.
+H, N and S, number commands, Escape cancellation, viewing, copying, overwrite
+refusal, moving, creating and deleting a directory, shell return and bracketed
+paste suppression passed. Quit and Ctrl-C restored the original stty settings.
+
+One fragmented Linux-style F1 sequence was missed on the first Telnet run.
+All four F1 forms passed with TCP_NODELAY on the client and 25 ms between
+writes. A size probe timed out and left the default 80×25 display until R was
+pressed. Refresh then negotiated 120×40 and 100×30. The tests cover remote
+input on the PPC. Physical keyboard confirmation below refers to beta2.
+
 # Development beta 0.4.0-beta3: redraw performance
 
 The user confirmed the beta2 console function-key fix, then reported slow

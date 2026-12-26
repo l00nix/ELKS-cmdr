@@ -22,11 +22,10 @@ elks:
 	sh build.sh
 install:
 	test -f build/cmdr
-	mkdir -p "$(DESTDIR)/bin" "$(DESTDIR)/lib/cmdr"
+	mkdir -p "$(DESTDIR)/bin" "$(DESTDIR)/lib/cmdr" "$(DESTDIR)/lib/man1"
 	cp build/cmdr "$(DESTDIR)/bin/cmdr"
 	chmod 755 "$(DESTDIR)/bin/cmdr"
 	cp COPYING "$(DESTDIR)/lib/cmdr/copying"
-	cp USAGE.TXT "$(DESTDIR)/lib/cmdr/usage.txt"
-	cp THIRD-PARTY.txt "$(DESTDIR)/lib/cmdr/tuilic.txt"
+	cp man/cmdr.1 "$(DESTDIR)/lib/man1/cmdr.1"
 clean:
 	rm -rf build build-host

@@ -5,26 +5,54 @@ cmdr - two-panel ANSI file manager
 .B cmdr
 [left-directory [right-directory]]
 .SH DESCRIPTION
-Browse directories and manage files in an 80x25 ANSI terminal,
+Browse directories and manage files in an ANSI terminal (80x25 to 250x100),
 including a serial terminal or Telnet session.
-Tab changes panels. Arrows select and Enter opens a directory.
+Tab changes panels. Arrows select and Enter opens a directory or views a file.
+Left or Backspace goes up. Home, End, PgUp and PgDn move through the list.
 Panels grow with available memory; INCOMPLETE LIST warns of omitted entries.
 .SH COMMANDS
+Press a digit, a highlighted letter (either case) or a function key.
+Digits in prompts type normally. Escape cancels a prompt.
 .nf
-F1 or ?  Help
-F2 or P  Change path
-F3 or V  View
-F4 or E  Edit with vi
-F5 or C  Copy
-F6 or M  Move
-F7 or N  Make directory
-F8 or D  Delete
-F9 or !  Shell
-F10 or Q Quit
-R        Refresh
+1 H F1   Help (also ?)
+2 P F2   Change path
+3 V F3   View a file
+4 E F4   Edit with vi
+5 C F5   Copy to the other panel
+6 M F6   Move to the other panel
+7 N F7   New directory
+8 D F8   Delete
+9 S F9   Shell (also !)
+0 Q F10  Quit
+  R      Refresh listings and terminal size
 .fi
 .SH LIMITATIONS
 Copy and move refuse overwrites. Delete only files or empty directories.
 No recursive operations.
 .SH PROJECT
 https://github.com/l00nix/ELKS-cmdr
+.SH COPYRIGHT
+cmdr is GPL-2.0-or-later. ELKS TUI by Greg Haerr and contributors.
+.PP
+Copyright 2022 Justine Alexandra Roberts Tunney. Permission to use, copy,
+modify, and/or distribute this software for any purpose with or without fee
+is hereby granted, provided that the above copyright notice and this
+permission notice appear in all copies. THE SOFTWARE IS PROVIDED "AS IS"
+AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE
+INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO
+EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR
+CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,
+DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+.PP
+(c) 2012-2016 Connor Lane Smith <cls@lubutu.com> (c) 2015 Laslo Hunhold
+<dev@frign.de> (c) 2022 adapted by Greg Haerr. Permission is hereby
+granted, free of charge, to any person obtaining a copy of this software
+and associated documentation files (the "Software"), to deal in the
+Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions: The above
+copyright notice and this permission notice shall be included in all copies
+or substantial portions of the Software.

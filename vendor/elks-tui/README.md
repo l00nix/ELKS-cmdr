@@ -4,8 +4,8 @@ The five C/header files were imported byte-for-byte from
 [ELKS a450d52405b8451fecd2959b769b08462104b398](https://github.com/ghaerr/elks/tree/a450d52405b8451fecd2959b769b08462104b398/elkscmd/tui)
 in commit `2ae42da`, before any local edits. `UPSTREAM.json` records the original
 hashes. This follows [Ghaerr's recommendation](https://github.com/ghaerr/elks/discussions/2859#discussioncomment-19877552).
-Original author and license comments are retained; installed notices are in
-`/lib/cmdr/tuilic.txt`.
+Original author and license comments are retained. The installed manual
+`/lib/man1/cmdr.1` includes the TUI notices.
 
 cmdr uses `tty_init`, `tty_restore`, `tty_getsize`, `readansi` and
 `ansi_to_unikey`, translating the Unicode private-use keys to its internal key
